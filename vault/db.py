@@ -50,27 +50,3 @@ if __name__ == "__main__":
     add_video(conn, {"id": "abc123", "url": "https://youtu.be/abc123",
                      "title": "Test", "channel": "Me", "duration_sec": 60})
     print(dict(get_video(conn, "abc123")))
-
-
-def add_video(conn, info):
-     """Save one video to the database. Does nothing if it's already there."""
-    conn.execute(
-        "INSERT OR IGNORE INTO videos (id, url, title, channel, duration_sec) "
-        "VALUES (?, ?, ?, ?, ?)",
-        (info["id"], info["url"], info["title"], info["channel"], info["duration_sec"]),
-    )
-    conn.commit()
-
-def get_video(conn, video_id):
-    """Look up one video by its YouTube id. Returns the row, or None if not found."""
-    return conn.execute(
-        "SELECT * FROM videos WHERE id = ?",
-        (video_id,),   
-    ).fetchone()
-
-
-if __name__ == "__main__":
-    conn = connect(":memory:")
-    add_video(conn, {"id": "abc123", "url": "https://youtu.be/abc123",
-                     "title": "Test", "channel": "Me", "duration_sec": 60})
-    print(dict(get_video(conn, "abc123")))
