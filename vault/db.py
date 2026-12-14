@@ -18,14 +18,12 @@ CREATE TABLE IF NOT EXISTS notes (
 );
 """
 
-
 def connect(path="vault.db"):
     """Open the database (creating it if needed) and make sure the tables exist."""
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn
-
 
 def add_video(conn, info):
     """Save one video to the database. Does nothing if it's already there."""
