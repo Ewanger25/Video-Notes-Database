@@ -24,9 +24,3 @@ def connect(path="vault.db"):
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn
-
-if __name__ == "__main__":
-    conn = connect(":memory:")
-    add_video(conn, {"id": "abc123", "url": "https://youtu.be/abc123",
-                     "title": "Test", "channel": "Me", "duration_sec": 60})
-    print(dict(get_video(conn, "abc123")))

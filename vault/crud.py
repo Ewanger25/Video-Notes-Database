@@ -1,6 +1,6 @@
 import click
 from datetime import datetime
-
+from vault.db import connect
 import json
 
 
@@ -20,3 +20,10 @@ def get_video(conn, video_id):
         "SELECT * FROM videos WHERE id = ?",
         (video_id,),
     ).fetchone()
+
+
+if __name__ == "__main__":
+    conn = connect(":memory:")
+    add_video(conn, {"id": "abc123", "url": "https://youtu.be/abc123",
+                     "title": "Test", "channel": "Me", "duration_sec": 60})
+    print(dict(get_video(conn, "abc123")))
