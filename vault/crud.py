@@ -39,11 +39,20 @@ def add_note(conn, video_id, body):
     return cursor.lastrowid
 
 def get_notes(conn, video_id): 
-    """Look up all notes by its YouTube id. """
+    """Look up all notes by its YouTube i
+    d. """
     return conn.execute(
         "SELECT * FROM notes WHERE video_id = ? ORDER BY created_at",
         (video_id,),
     ).fetchall()
+
+def update_note(conn, notes_id, new_body):
+    conn.execute(
+        "UPDATE notes SET body = ? WHERE id = ?",
+        (new_body, notes_id)
+    )
+    conn.commit()
+
 
 if __name__ == "__main__":
     conn = connect(":memory:")
@@ -58,5 +67,9 @@ if __name__ == "__main__":
     print(note_id)
 
     add_note(conn, "abc123", "second note")
+    for note in get_notes(conn, "abc123"):
+        print(note["body"])
+
+    update_note(conn, note_id, "edited")
     for note in get_notes(conn, "abc123"):
         print(note["body"])
