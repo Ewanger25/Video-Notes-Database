@@ -38,6 +38,13 @@ def add_note(conn, video_id, body):
     conn.commit()
     return cursor.lastrowid
 
+def get_notes(conn, video_id): 
+    """Look up all notes by its YouTube id. """
+    return conn.execute(
+        "SELECT * FROM notes WHERE video_id = ? ORDER BY created_at",
+        (video_id,),
+    ).fetchall()
+
 if __name__ == "__main__":
     conn = connect(":memory:")
     add_video(conn, {"id": "abc123", "url": "https://youtu.be/abc123",
@@ -49,3 +56,7 @@ if __name__ == "__main__":
 
     note_id = add_note(conn, "abc123", "first note")
     print(note_id)
+
+    add_note(conn, "abc123", "second note")
+    for note in get_notes(conn, "abc123"):
+        print(note["body"])
