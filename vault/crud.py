@@ -53,6 +53,23 @@ def update_note(conn, notes_id, new_body):
     )
     conn.commit()
 
+def delete_note(conn, notes_id):
+    conn.execute(
+        "DELETE FROM notes WHERE id = ?",
+        (notes_id,)
+    )
+    conn.commit()
+
+def delete_video(conn, video_id):
+    conn.execute(
+        "DELETE FROM notes WHERE video_id = ?",
+        (video_id,)
+    )
+    conn.execute(
+        "DELETE FROM videos WHERE id = ?",
+        (video_id,)
+    )
+    conn.commit()
 
 if __name__ == "__main__":
     conn = connect(":memory:")
@@ -71,5 +88,9 @@ if __name__ == "__main__":
         print(note["body"])
 
     update_note(conn, note_id, "edited")
+    for note in get_notes(conn, "abc123"):
+        print(note["body"])
+
+    delete_note(conn, note_id)
     for note in get_notes(conn, "abc123"):
         print(note["body"])
