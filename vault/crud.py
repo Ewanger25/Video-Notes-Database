@@ -21,9 +21,19 @@ def get_video(conn, video_id):
         (video_id,),
     ).fetchone()
 
+def list_videos(conn, limit=20):
+    """Show the most recently added videos"""
+    return conn.execute(
+        "SELECT * FROM videos ORDER BY added_at DESC LIMIT ?",
+        (limit,),
+    ).fetchall()
+
 
 if __name__ == "__main__":
     conn = connect(":memory:")
     add_video(conn, {"id": "abc123", "url": "https://youtu.be/abc123",
                      "title": "Test", "channel": "Me", "duration_sec": 60})
     print(dict(get_video(conn, "abc123")))
+
+    for row in list_videos(conn):
+        print(row["title"])
