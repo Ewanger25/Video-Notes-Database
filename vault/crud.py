@@ -28,6 +28,15 @@ def list_videos(conn, limit=20):
         (limit,),
     ).fetchall()
 
+def add_note(conn, video_id, body):
+    """Save notes to the database"""
+    cursor = conn.execute(
+       "INSERT INTO notes(video_id, body)" 
+       "VALUES (?, ?)", 
+       (video_id, body),
+    )
+    conn.commit()
+    return cursor.lastrowid
 
 if __name__ == "__main__":
     conn = connect(":memory:")
@@ -37,3 +46,6 @@ if __name__ == "__main__":
 
     for row in list_videos(conn):
         print(row["title"])
+
+    note_id = add_note(conn, "abc123", "first note")
+    print(note_id)
