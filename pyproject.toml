@@ -1,0 +1,7 @@
+[project]
+name = "video-vault"
+version = "0.1.0"
+dependencies = ["click", "yt-dlp"]
+
+[project.scripts]
+video = "vault.cli:cli"
