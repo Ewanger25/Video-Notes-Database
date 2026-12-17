@@ -7,7 +7,14 @@ from vault.fetch import get_info
 def cli():
     """A simple video notes database tracker."""
 
-
+@cli.command()
+@click.argument("url")
+def add(url): 
+    """Save a YouTube video."""
+    info = get_info(url)
+    conn = connect()
+    add_video(conn, info)
+    click.echo(f"Saved: {info['title']}")
 
 
 
