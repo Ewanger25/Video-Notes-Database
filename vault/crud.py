@@ -1,7 +1,4 @@
-import click
-from datetime import datetime
 from vault.db import connect
-import json
 
 
 def add_video(conn, info):
